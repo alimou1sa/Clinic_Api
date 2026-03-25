@@ -1,0 +1,582 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\prescriptionsapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\prescriptionsapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\medicalrecordapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\medicalrecordapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\paymentapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\paymentapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\peopleapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\peopleapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\patientsapicontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\patientsapicontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\usersapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\usersapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\appointmentapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\appointmentapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\doctorapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\doctorapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\countriesapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\countriesapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\controllers\\appointmentstatsapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:controllers\\appointmentstatsapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|c:\\users\\toptech\\desktop\\source\\c#\\clinic_api\\clinic_api_project\\clinic_api_project.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{1ACC301C-F9BA-E092-2B2C-BFC4B08D30C4}|Clinic_Api_Project.csproj|solutionrelative:clinic_api_project.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPrescriptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPrescriptionsData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPaymentData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsMedicalRecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsMedicalRecordData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsAppointmentStatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsUsersData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPayment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsAppointmentData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPatientsData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsAppointmentStatusData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPeopleData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsDoctorData.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsUsers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPatients.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPeople.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsDoctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsAppointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsCountries.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsCountriesDataAccess.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsDataAccessSettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\Clinic_BuisnessLayer.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsErrorEventLog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PrescriptionsApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\PrescriptionsApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PrescriptionsApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\PrescriptionsApiController.cs",
+              "RelativeToolTip": "Controllers\\PrescriptionsApiController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADoAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T09:47:49.776Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "clsPrescriptions.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPrescriptions.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsPrescriptions.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPrescriptions.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsPrescriptions.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAkwGgAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T09:22:24.304Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "clsPrescriptionsData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPrescriptionsData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsPrescriptionsData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPrescriptionsData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsPrescriptionsData.cs",
+              "ViewState": "AgIAABIBAAAAAAAAAAAkwIMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T09:01:19.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "clsPaymentData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPaymentData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsPaymentData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPaymentData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsPaymentData.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAkwLkAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T05:58:21.372Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "clsMedicalRecord.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsMedicalRecord.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsMedicalRecord.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsMedicalRecord.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsMedicalRecord.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAIwFkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T12:13:35.222Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MedicalRecordApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\MedicalRecordApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MedicalRecordApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\MedicalRecordApiController.cs",
+              "RelativeToolTip": "Controllers\\MedicalRecordApiController.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAYwHgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T12:24:16.787Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "clsMedicalRecordData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsMedicalRecordData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsMedicalRecordData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsMedicalRecordData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsMedicalRecordData.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAswEkAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T11:53:23.233Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "clsAppointmentStatus.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsAppointmentStatus.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsAppointmentStatus.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsAppointmentStatus.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsAppointmentStatus.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA1wBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T09:19:56.561Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PaymentApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\PaymentApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PaymentApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\PaymentApiController.cs",
+              "RelativeToolTip": "Controllers\\PaymentApiController.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAkwG0AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T08:00:29.668Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "clsUsersData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsUsersData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsUsersData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsUsersData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsUsersData.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAADwv00AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T12:32:25.764Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "clsPayment.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPayment.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsPayment.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPayment.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsPayment.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAgwBIAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T06:15:09.129Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "clsAppointmentData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsAppointmentData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsAppointmentData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsAppointmentData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsAppointmentData.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAUwOYAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T16:47:16.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "clsPatientsData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPatientsData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsPatientsData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPatientsData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsPatientsData.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAkwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T05:06:16.898Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "clsAppointmentStatusData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsAppointmentStatusData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsAppointmentStatusData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsAppointmentStatusData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsAppointmentStatusData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T09:08:47.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "clsPeopleData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPeopleData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsPeopleData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsPeopleData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsPeopleData.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAA3wDUAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T06:23:32.151Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "clsDoctorData.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsDoctorData.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsDoctorData.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsDoctorData.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsDoctorData.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAwwN0AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T11:49:42.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "clsUsers.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsUsers.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsUsers.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsUsers.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsUsers.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAowEsAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-22T07:32:49.865Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "clsPatients.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPatients.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsPatients.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPatients.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsPatients.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAywEkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T05:23:13.683Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PeopleApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\PeopleApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PeopleApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\PeopleApiController.cs",
+              "RelativeToolTip": "Controllers\\PeopleApiController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-23T07:05:16.243Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UsersApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\UsersApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UsersApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\UsersApiController.cs",
+              "RelativeToolTip": "Controllers\\UsersApiController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-23T11:40:38.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "clsPeople.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPeople.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsPeople.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsPeople.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsPeople.cs",
+              "ViewState": "AgIAAG4AAAAAAAAAAAAswHoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T06:22:32.803Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PatientsApiControllers.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\PatientsApiControllers.cs",
+              "RelativeDocumentMoniker": "Controllers\\PatientsApiControllers.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\PatientsApiControllers.cs",
+              "RelativeToolTip": "Controllers\\PatientsApiControllers.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwCkAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-25T05:35:30.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "clsDoctor.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsDoctor.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsDoctor.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsDoctor.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsDoctor.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAA3wI8AAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T12:34:51.325Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "clsAppointment.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsAppointment.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsAppointment.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsAppointment.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsAppointment.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAiwFIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T16:45:59.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AppointmentApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\AppointmentApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AppointmentApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\AppointmentApiController.cs",
+              "RelativeToolTip": "Controllers\\AppointmentApiController.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAQwDsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T17:29:24.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DoctorApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\DoctorApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DoctorApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\DoctorApiController.cs",
+              "RelativeToolTip": "Controllers\\DoctorApiController.cs",
+              "ViewState": "AgIAAG8AAAAAAAAAAAA4wJ4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-24T09:00:55.907Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAswBYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T16:55:20.702Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "clsCountries.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsCountries.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\clsCountries.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\clsCountries.cs",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\clsCountries.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T12:42:44.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CountriesApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\CountriesApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CountriesApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\CountriesApiController.cs",
+              "RelativeToolTip": "Controllers\\CountriesApiController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T10:32:17.168Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AppointmentStatsApiController.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\AppointmentStatsApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AppointmentStatsApiController.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Controllers\\AppointmentStatsApiController.cs",
+              "RelativeToolTip": "Controllers\\AppointmentStatsApiController.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAYwDMAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T09:24:12.968Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "clsCountriesDataAccess.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsCountriesDataAccess.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsCountriesDataAccess.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsCountriesDataAccess.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsCountriesDataAccess.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAswA0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T12:42:02.282Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "clsDataAccessSettings.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsDataAccessSettings.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsDataAccessSettings.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsDataAccessSettings.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsDataAccessSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAACzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T16:54:37.419Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Clinic_BuisnessLayer.csproj",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\Clinic_BuisnessLayer.csproj",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_BuisnessLayer\\Clinic_BuisnessLayer.csproj",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_BuisnessLayer\\Clinic_BuisnessLayer.csproj",
+              "RelativeToolTip": "..\\..\\Clinic_BuisnessLayer\\Clinic_BuisnessLayer.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-17T05:41:59.93Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "clsErrorEventLog.cs",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsErrorEventLog.cs",
+              "RelativeDocumentMoniker": "..\\..\\Clinic_DataAccessLayer\\clsErrorEventLog.cs",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_DataAccessLayer\\clsErrorEventLog.cs",
+              "RelativeToolTip": "..\\..\\Clinic_DataAccessLayer\\clsErrorEventLog.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAswB0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-17T05:19:09.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Clinic_Api_Project.http",
+              "DocumentMoniker": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Clinic_Api_Project.http",
+              "RelativeDocumentMoniker": "Clinic_Api_Project.http",
+              "ToolTip": "C:\\Users\\TOPTECH\\Desktop\\source\\C#\\Clinic_Api\\Clinic_Api_Project\\Clinic_Api_Project.http",
+              "RelativeToolTip": "Clinic_Api_Project.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-03-16T16:55:28.115Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

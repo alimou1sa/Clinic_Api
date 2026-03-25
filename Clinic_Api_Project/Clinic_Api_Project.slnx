@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../Clinic_BuisnessLayer/Clinic_BuisnessLayer.csproj" />
+  <Project Path="../Clinic_DataAccessLayer/Clinic_DataAccessLayer.csproj" />
+  <Project Path="Clinic_Api_Project.csproj" />
+</Solution>
