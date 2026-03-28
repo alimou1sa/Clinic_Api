@@ -57,8 +57,8 @@ namespace Clinic_BuisnessLayer
         private bool _AddNewPrescriptions()
         {
             //call DataAccess Layer 
-
-            this.MedicalRecordID = clsPrescriptionsData.AddNewPrescriptions(PDTO);
+            if (PDTO == null) return false;
+                this.MedicalRecordID = clsPrescriptionsData.AddNewPrescriptions(PDTO);
 
             return (this.MedicalRecordID != -1);
         }

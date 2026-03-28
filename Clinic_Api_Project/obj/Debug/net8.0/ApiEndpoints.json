@@ -9,7 +9,7 @@
     "Parameters": [
       {
         "Name": "newAppointmentDTO",
-        "Type": "Clinic_DataAccessLayer.AppointmentDTO",
+        "Type": "Clinic_Api_Project.Requests.clsAppointmentRequestDTO",
         "IsRequired": true
       }
     ],
@@ -252,7 +252,7 @@
     "Parameters": [
       {
         "Name": "AppointmtStatusDTO",
-        "Type": "Clinic_DataAccessLayer.AppointmentStatusDTO",
+        "Type": "Clinic_Api_Project.Requests.clsAppointmentStataRequestDTO",
         "IsRequired": true
       }
     ],
@@ -454,7 +454,7 @@
     "Parameters": [
       {
         "Name": "CountriesDT",
-        "Type": "Clinic_DataAccessLayer.CountriesDTO",
+        "Type": "Clinic_Api_Project.Requests.clsCountriesRequestDTO",
         "IsRequired": true
       }
     ],
@@ -655,8 +655,8 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "fullDoctorDTO",
-        "Type": "Clinic_DataAccessLayer.clsDoctorData\u002BFullDoctorDTO",
+        "Name": "DRDTO",
+        "Type": "Clinic_Api_Project.Requests.clsDoctorReuestDto",
         "IsRequired": true
       }
     ],
@@ -858,7 +858,7 @@
     "Parameters": [
       {
         "Name": "NewMedicalRecordDTO",
-        "Type": "Clinic_DataAccessLayer.MedicalRecordDTO",
+        "Type": "Clinic_Api_Project.Requests.clsMedicalRecordRequestDTO",
         "IsRequired": true
       }
     ],
@@ -1060,7 +1060,7 @@
     "Parameters": [
       {
         "Name": "FPDto",
-        "Type": "Clinic_DataAccessLayer.FullPatientDto",
+        "Type": "Clinic_Api_Project.Requests.clsPatientsRequestDTO",
         "IsRequired": true
       }
     ],
@@ -1262,7 +1262,7 @@
     "Parameters": [
       {
         "Name": "NewPaymentsDto",
-        "Type": "Clinic_DataAccessLayer.PaymentDto",
+        "Type": "Clinic_Api_Project.Requests.clsPaymentsRequestDto",
         "IsRequired": true
       }
     ],
@@ -1464,7 +1464,7 @@
     "Parameters": [
       {
         "Name": "NewPeopleDTO",
-        "Type": "Clinic_DataAccessLayer.PeopleDTO",
+        "Type": "Clinic_Api_Project.Requests.clsPersonRequestDto",
         "IsRequired": true
       }
     ],
@@ -1753,7 +1753,7 @@
     "Parameters": [
       {
         "Name": "NewPrescriptionsDTO",
-        "Type": "Clinic_DataAccessLayer.PrescriptionsDTO",
+        "Type": "Clinic_Api_Project.Requests.clsPrescriptionsRequestDTo",
         "IsRequired": true
       }
     ],
@@ -1955,7 +1955,7 @@
     "Parameters": [
       {
         "Name": "userDto",
-        "Type": "Clinic_DataAccessLayer.UserDto",
+        "Type": "Clinic_Api_Project.Requests.clsUsersRequestDto",
         "IsRequired": true
       }
     ],

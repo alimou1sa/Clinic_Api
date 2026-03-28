@@ -1,4 +1,5 @@
-﻿using Clinic_DataAccessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,16 +15,11 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddAppointment")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<AppointmentDTO> AddNewAppointment(AppointmentDTO newAppointmentDTO)
+        public ActionResult<AppointmentDTO> AddNewAppointment(clsAppointmentRequestDTO newAppointmentDTO)
         {
-            //we validate the data here
-            if (newAppointmentDTO == null ||
-                newAppointmentDTO.PatientID <= 0 || newAppointmentDTO.DoctorID <= 0 || newAppointmentDTO.AppointmentID <= 0 )
-            {
-                return BadRequest("Invalid Appointment data.");
-            }
+   
 
-            Clinic_BuisnessLayer.clsAppointment appointment = new Clinic_BuisnessLayer.clsAppointment(new AppointmentDTO(newAppointmentDTO.AppointmentID,
+            Clinic_BuisnessLayer.clsAppointment appointment = new Clinic_BuisnessLayer.clsAppointment(new AppointmentDTO(0,
                newAppointmentDTO.PatientID, newAppointmentDTO.StatusID, newAppointmentDTO.MedicalRecordID, newAppointmentDTO.PaymentID,
                newAppointmentDTO.DoctorID, newAppointmentDTO.AppointmentDateAndTime));
             if(!appointment.Save())
@@ -31,11 +27,12 @@ namespace Clinic_Api_Project.Controllers
                 return BadRequest("Invalid Appointment data.");
             }
 
-            newAppointmentDTO.AppointmentID = appointment.AppointmentID;
+            AppointmentDTO appointmentDTO = new AppointmentDTO(appointment.AppointmentID, newAppointmentDTO.PatientID, newAppointmentDTO.StatusID, newAppointmentDTO.MedicalRecordID, newAppointmentDTO.PaymentID,
+               newAppointmentDTO.DoctorID, newAppointmentDTO.AppointmentDateAndTime);
 
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetAppointmenttById", new { id = newAppointmentDTO.AppointmentID }, newAppointmentDTO);
+            return CreatedAtRoute("GetAppointmenttById", new { id = appointmentDTO.AppointmentID }, appointmentDTO);
 
         }
 

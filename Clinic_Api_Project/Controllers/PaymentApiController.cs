@@ -1,4 +1,5 @@
-﻿using Clinic_DataAccessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,26 +27,22 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddPayment")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<PaymentDto> AddNewPayment(PaymentDto NewPaymentsDto)
+        public ActionResult<PaymentDto> AddNewPayment(clsPaymentsRequestDto NewPaymentsDto)
         {
-            //we validate the data here
-            if (NewPaymentsDto == null||NewPaymentsDto.AmountPaid<=0||string.IsNullOrEmpty( NewPaymentsDto.paymentMethod))
-            {
-                return BadRequest("Invalid Payment data.");
-            }
+  
 
-            Clinic_BuisnessLayer.clsPayment clsPayment = new Clinic_BuisnessLayer.clsPayment(new PaymentDto(NewPaymentsDto.PaymentID,
+            Clinic_BuisnessLayer.clsPayment clsPayment = new Clinic_BuisnessLayer.clsPayment(new PaymentDto(0,
                NewPaymentsDto.PaymentDate, NewPaymentsDto.paymentMethod, NewPaymentsDto.AmountPaid, NewPaymentsDto.Notes));
             if (!clsPayment.Save())
             {
                 return BadRequest("Invalid  Payment data.");
             }
 
-            NewPaymentsDto.PaymentID = clsPayment.PaymentID;
-
+            PaymentDto paymentDto = new PaymentDto(clsPayment.PaymentID,
+                NewPaymentsDto.PaymentDate, NewPaymentsDto.paymentMethod, NewPaymentsDto.AmountPaid, NewPaymentsDto.Notes);
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetPaymentById", new { id = NewPaymentsDto.PaymentID }, NewPaymentsDto);
+            return CreatedAtRoute("GetPaymentById", new { id = paymentDto.PaymentID }, paymentDto);
 
         }
 

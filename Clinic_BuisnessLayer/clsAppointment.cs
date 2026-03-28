@@ -42,9 +42,10 @@ namespace Clinic_BuisnessLayer
         }
         private bool _AddNewAppointment()
         {
-            //call DataAccess Layer 
-
-            this.AppointmentID=clsAppointmentData.AddNewAppointment(ADTO);
+            if (ADTO == null ||
+                    ADTO.PatientID <= 0 || ADTO.DoctorID <= 0 || ADTO.AppointmentID <= 0)
+                return false;
+                this.AppointmentID=clsAppointmentData.AddNewAppointment(ADTO);
 
             return (this.AppointmentID != -1);
         }

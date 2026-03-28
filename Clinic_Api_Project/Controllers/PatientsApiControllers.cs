@@ -1,4 +1,5 @@
-﻿using Clinic_DataAccessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,17 +25,10 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddPatient")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<FullPatientDto> AddNewPatient(FullPatientDto FPDto)
+        public ActionResult<FullPatientDto> AddNewPatient(clsPatientsRequestDTO FPDto)
         {
-            //we validate the data here
-            if (FPDto == null || string.IsNullOrEmpty(FPDto.NationalNo) || string.IsNullOrEmpty(FPDto.FirstName)
-                || string.IsNullOrEmpty(FPDto.LastName) || string.IsNullOrEmpty(FPDto.Email)
-                || FPDto.NationalityCountryID <= 0 )
-            {
-                return BadRequest("Invalid Patient data.");
-            }
 
-            Clinic_BuisnessLayer.clsPatients Patient = new Clinic_BuisnessLayer.clsPatients(new FullPatientDto(FPDto.PatientID, FPDto.PersonID,
+            Clinic_BuisnessLayer.clsPatients Patient = new Clinic_BuisnessLayer.clsPatients(new FullPatientDto(0, 0,
                FPDto.NationalNo, FPDto.FirstName, FPDto.SecondName, FPDto.ThirdName,
                FPDto.LastName, FPDto.DateOfBirth, FPDto.Gendor, FPDto.Address, FPDto.Phone,
                FPDto.Email, FPDto.NationalityCountryID, FPDto.ImagePath));
@@ -43,12 +37,13 @@ namespace Clinic_Api_Project.Controllers
             {
                 return BadRequest("Invalid Patient data.");
             }
+            FullPatientDto fullPatientDto = new FullPatientDto(Patient.PatientID, Patient.PersonID, FPDto.NationalNo, FPDto.FirstName, FPDto.SecondName, FPDto.ThirdName,
+                FPDto.LastName, FPDto.DateOfBirth, FPDto.Gendor, FPDto.Address, FPDto.Phone,
+                FPDto.Email, FPDto.NationalityCountryID, FPDto.ImagePath);
 
-            FPDto.PatientID = Patient.PatientID;
-            FPDto.PersonID = Patient.PersonID;
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetPatientById", new { id = FPDto.PatientID }, FPDto);
+            return CreatedAtRoute("GetPatientById", new { id = fullPatientDto.PatientID }, fullPatientDto);
 
         }
         [HttpGet("FinfByID/{id}", Name = "GetPatientById")]

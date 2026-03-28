@@ -73,6 +73,7 @@ namespace Clinic_BuisnessLayer
     
         private bool _AddNewPatient()
         {
+            if (PDTO == null) return false;
             this.PatientID = clsPatientsData.AddNewPatient(PDTO);
 
             return (this.PatientID != -1);

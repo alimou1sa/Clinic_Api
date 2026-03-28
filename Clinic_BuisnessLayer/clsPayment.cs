@@ -42,9 +42,10 @@ namespace Clinic_BuisnessLayer
         }
         private bool _AddNewPayment()
         {
-            //call DataAccess Layer 
+            if (PDTO == null || PDTO.AmountPaid <= 0 || string.IsNullOrEmpty(PDTO.paymentMethod))
+                return false;
 
-            this.PaymentID = clsPaymentData.AddNewPayment(PDTO);
+                this.PaymentID = clsPaymentData.AddNewPayment(PDTO);
 
             return (this.PaymentID != -1);
         }

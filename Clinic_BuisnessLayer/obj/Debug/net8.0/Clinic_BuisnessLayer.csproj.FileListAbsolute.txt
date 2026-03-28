@@ -28,3 +28,4 @@ C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_BuisnessLayer\obj\Debug\net
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_BuisnessLayer\obj\Debug\net8.0\refint\Clinic_BuisnessLayer.dll
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_BuisnessLayer\obj\Debug\net8.0\Clinic_BuisnessLayer.pdb
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_BuisnessLayer\obj\Debug\net8.0\ref\Clinic_BuisnessLayer.dll
+C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_BuisnessLayer\obj\Debug\net8.0\Clinic_BuisnessLayer.sourcelink.json

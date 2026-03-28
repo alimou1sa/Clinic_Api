@@ -1,4 +1,5 @@
-﻿using Clinic_DataAccessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using static Clinic_DataAccessLayer.clsDoctorData;
@@ -27,31 +28,29 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddDoctor")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<FullDoctorDTO> AddNewDoctor(FullDoctorDTO fullDoctorDTO)
+        public ActionResult<FullDoctorDTO> AddNewDoctor(clsDoctorReuestDto DRDTO)
         {
-            //we validate the data here
-            if (fullDoctorDTO == null || string.IsNullOrEmpty(fullDoctorDTO.NationalNo) || string.IsNullOrEmpty(fullDoctorDTO.FirstName)
-                || string.IsNullOrEmpty(fullDoctorDTO.LastName) || string.IsNullOrEmpty(fullDoctorDTO.Email)
-                || fullDoctorDTO.NationalityCountryID <= 0 || string.IsNullOrEmpty(fullDoctorDTO.Specialization))
-            {
-                return BadRequest("Invalid Doctor data.");
-            }
 
-            Clinic_BuisnessLayer.clsDoctor doctor = new Clinic_BuisnessLayer.clsDoctor(new FullDoctorDTO(fullDoctorDTO.DoctorID,
-                fullDoctorDTO.Specialization, fullDoctorDTO.PersonID,
-               fullDoctorDTO.NationalNo, fullDoctorDTO.FirstName, fullDoctorDTO.SecondName, fullDoctorDTO.ThirdName,
-               fullDoctorDTO.LastName, fullDoctorDTO.DateOfBirth, fullDoctorDTO.Gendor, fullDoctorDTO.Address, fullDoctorDTO.Phone,
-               fullDoctorDTO.Email, fullDoctorDTO.NationalityCountryID, fullDoctorDTO.ImagePath));
 
+            Clinic_BuisnessLayer.clsDoctor doctor = new Clinic_BuisnessLayer.clsDoctor(new FullDoctorDTO(0, DRDTO.Specialization,0,
+               DRDTO.NationalNo, DRDTO.FirstName, DRDTO.SecondName, DRDTO.ThirdName, DRDTO.LastName, DRDTO.DateOfBirth, DRDTO.Gendor,
+               DRDTO.Address, DRDTO.Phone, DRDTO.Email, DRDTO.NationalityCountryID, DRDTO.ImagePath));
+           
+     
             if (!doctor.Save())
             {
                 return BadRequest("Invalid Doctor data.");
             }
 
-            fullDoctorDTO.DoctorID = doctor.DoctorID;
-            fullDoctorDTO.PersonID = doctor.PersonID;
+
+            FullDoctorDTO fullDoctorDTO = new FullDoctorDTO(doctor.DoctorID, DRDTO.Specialization, doctor.PersonID,
+               DRDTO.NationalNo, DRDTO.FirstName, DRDTO.SecondName, DRDTO.ThirdName, DRDTO.LastName, DRDTO.DateOfBirth, DRDTO.Gendor,
+               DRDTO.Address, DRDTO.Phone, DRDTO.Email, DRDTO.NationalityCountryID, DRDTO.ImagePath);
+
+
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
+
             return CreatedAtRoute("GetDoctorById", new { id = fullDoctorDTO.DoctorID }, fullDoctorDTO);
 
         }

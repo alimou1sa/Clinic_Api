@@ -37,7 +37,11 @@ namespace Clinic_BuisnessLayer
 
         private bool _AddNewAppointmentStatus()
         {
-            this.StatusID =  clsAppointmentStatusData.AddNewAppointmentStatus(ASDTO);
+            if (ASDTO == null || string.IsNullOrEmpty(ASDTO.StatusName))
+            {
+                return false;
+            }
+                this.StatusID =  clsAppointmentStatusData.AddNewAppointmentStatus(ASDTO);
 
             return (this.StatusID != -1);
 

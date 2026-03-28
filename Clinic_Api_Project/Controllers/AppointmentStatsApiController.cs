@@ -1,4 +1,5 @@
-﻿using Clinic_BuisnessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_BuisnessLayer;
 using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -30,26 +31,20 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddAppointmentStatus")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<AppointmentStatusDTO> AddNewAppointmentStatus(AppointmentStatusDTO AppointmtStatusDTO)
+        public ActionResult<AppointmentStatusDTO> AddNewAppointmentStatus(clsAppointmentStataRequestDTO AppointmtStatusDTO)
         {
-            //we validate the data here
-            if (AppointmtStatusDTO == null || string.IsNullOrEmpty( AppointmtStatusDTO.StatusName)  )
-            {
-                return BadRequest("Invalid Appointment Status data.=========");
-            }
 
-            Clinic_BuisnessLayer.clsAppointmentStatus appointmentStatus = new Clinic_BuisnessLayer.clsAppointmentStatus(new AppointmentStatusDTO(AppointmtStatusDTO.StatusID
+            Clinic_BuisnessLayer.clsAppointmentStatus appointmentStatus = new Clinic_BuisnessLayer.clsAppointmentStatus(new AppointmentStatusDTO(0
                 , AppointmtStatusDTO.StatusName));
             if (!appointmentStatus.Save())
             {
                 return BadRequest("Invalid Appointment Status data........");
             }
-
-            AppointmtStatusDTO.StatusID = appointmentStatus.StatusID;
+            AppointmentStatusDTO appointmentStatusDTO = new AppointmentStatusDTO(appointmentStatus.StatusID, AppointmtStatusDTO.StatusName);
 
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetAppointmentStatsById", new { id = AppointmtStatusDTO.StatusID }, AppointmtStatusDTO);
+            return CreatedAtRoute("GetAppointmentStatsById", new { id = appointmentStatusDTO.StatusID }, appointmentStatusDTO);
 
         }
 

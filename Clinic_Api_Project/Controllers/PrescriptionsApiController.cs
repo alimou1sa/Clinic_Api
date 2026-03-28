@@ -1,4 +1,5 @@
-﻿using Clinic_DataAccessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
@@ -30,16 +31,11 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddPresciption")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<PrescriptionsDTO> AddNewPresciption(PrescriptionsDTO NewPrescriptionsDTO)
+        public ActionResult<PrescriptionsDTO> AddNewPresciption(clsPrescriptionsRequestDTo NewPrescriptionsDTO)
         {
-            //we validate the data here
-            if (NewPrescriptionsDTO == null)
-            {
-                return BadRequest("Invalid Prescriptions DTO data.");
-            }
 
             Clinic_BuisnessLayer.clsPrescriptions clsPrescriptions = new Clinic_BuisnessLayer.clsPrescriptions(new PrescriptionsDTO(
-            NewPrescriptionsDTO.PrescriptionID, NewPrescriptionsDTO.MedicalRecordID,
+            0, NewPrescriptionsDTO.MedicalRecordID,
                NewPrescriptionsDTO.MedicationName, NewPrescriptionsDTO.Dosage, NewPrescriptionsDTO.Frequency, NewPrescriptionsDTO.StartDate
                , NewPrescriptionsDTO.EndDate, NewPrescriptionsDTO.SpecialInstructions));
 
@@ -47,12 +43,13 @@ namespace Clinic_Api_Project.Controllers
             {
                 return BadRequest("Invalid Prescriptions DTO  data.");
             }
-
-            NewPrescriptionsDTO.PrescriptionID = clsPrescriptions.PrescriptionID;
-
+            PrescriptionsDTO prescriptionsDTO = new PrescriptionsDTO(clsPrescriptions.PrescriptionID, NewPrescriptionsDTO.MedicalRecordID,
+               NewPrescriptionsDTO.MedicationName, NewPrescriptionsDTO.Dosage, NewPrescriptionsDTO.Frequency, NewPrescriptionsDTO.StartDate
+               , NewPrescriptionsDTO.EndDate, NewPrescriptionsDTO.SpecialInstructions);
+ 
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetPrescriptionsById", new { id = NewPrescriptionsDTO.PrescriptionID }, NewPrescriptionsDTO);
+            return CreatedAtRoute("GetPrescriptionsById", new { id = prescriptionsDTO.PrescriptionID }, prescriptionsDTO);
         }
 
 

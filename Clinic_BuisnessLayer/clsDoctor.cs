@@ -74,6 +74,8 @@ namespace Clinic_BuisnessLayer
         }
         private bool AddNewDoctor()
         {
+            if (DDTO == null||string.IsNullOrEmpty(DDTO.Specialization))
+                return false ;
             this.DoctorID = clsDoctorData.AddNewDoctor(DDTO);
 
             return (this.DoctorID != -1);

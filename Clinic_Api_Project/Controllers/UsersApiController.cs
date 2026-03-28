@@ -1,4 +1,5 @@
-﻿using Clinic_DataAccessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
@@ -27,18 +28,11 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddUser")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<UserDto> AddNewUser(UserDto userDto)
+        public ActionResult<UserDto> AddNewUser(clsUsersRequestDto userDto)
         {
-            //we validate the data here
-            if (userDto == null || string.IsNullOrEmpty(userDto.NationalNo) || string.IsNullOrEmpty(userDto.FirstName)
-                || string.IsNullOrEmpty(userDto.LastName) || string.IsNullOrEmpty(userDto.Email)
-                || userDto.NationalityCountryID <= 0||string .IsNullOrEmpty(userDto.UserName)||string.IsNullOrEmpty(userDto.Password))
-            {
-                return BadRequest("Invalid User data.");
-            }
 
-            Clinic_BuisnessLayer.clsUsers User = new Clinic_BuisnessLayer.clsUsers(new UserDto(userDto.UserID, userDto.UserName
-                , userDto.Password, userDto.Permissions, userDto.PersonID,
+            Clinic_BuisnessLayer.clsUsers User = new Clinic_BuisnessLayer.clsUsers(new UserDto(0, userDto.UserName
+                , userDto.Password, userDto.Permissions, 0,
                userDto.NationalNo, userDto.FirstName, userDto.SecondName, userDto.ThirdName,
                userDto.LastName, userDto.DateOfBirth, userDto.Gendor, userDto.Address, userDto.Phone,
                userDto.Email, userDto.NationalityCountryID, userDto.ImagePath));
@@ -47,12 +41,16 @@ namespace Clinic_Api_Project.Controllers
             {
                 return BadRequest("Invalid user data.");
             }
+            UserDto userDto1 = new UserDto(User.UserID, userDto.UserName
+                , userDto.Password, userDto.Permissions, User.PersonID,
+               userDto.NationalNo, userDto.FirstName, userDto.SecondName, userDto.ThirdName,
+               userDto.LastName, userDto.DateOfBirth, userDto.Gendor, userDto.Address, userDto.Phone,
+               userDto.Email, userDto.NationalityCountryID, userDto.ImagePath);
 
-            userDto.UserID = User.UserID;
-            userDto.PersonID = User.PersonID;
+
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetUserById", new { id = userDto.UserID }, userDto);
+            return CreatedAtRoute("GetUserById", new { id = userDto1.UserID }, userDto1);
 
         }
 

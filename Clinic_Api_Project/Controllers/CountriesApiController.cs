@@ -1,4 +1,5 @@
-﻿using Clinic_DataAccessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -28,26 +29,22 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddCountries")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<CountriesDTO> AddNewCountries(CountriesDTO CountriesDT)
+        public ActionResult<CountriesDTO> AddNewCountries(clsCountriesRequestDTO CountriesDT)
         {
-            //we validate the data here
-            if (CountriesDT == null || string.IsNullOrEmpty(CountriesDT.CountryName))
-            {
-                return BadRequest("Invalid Country data.");
-            }
+            //we validate the data her
 
-            Clinic_BuisnessLayer.clsCountries Countriess = new Clinic_BuisnessLayer.clsCountries(new CountriesDTO(CountriesDT.CountryID
+            Clinic_BuisnessLayer.clsCountries Countriess = new Clinic_BuisnessLayer.clsCountries(new CountriesDTO(0
                 , CountriesDT.CountryName));
             if (!Countriess.Save())
             {
                 return BadRequest("Invalid Country data........");
             }
+            CountriesDTO countriesDTO = new CountriesDTO(Countriess.CountryID, CountriesDT.CountryName);
 
-            CountriesDT.CountryID = Countriess.CountryID;
 
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetCountryByID",  new { ID = CountriesDT.CountryID }, CountriesDT);
+            return CreatedAtRoute("GetCountryByID",  new { ID = countriesDTO.CountryID }, countriesDTO);
 
         }
 

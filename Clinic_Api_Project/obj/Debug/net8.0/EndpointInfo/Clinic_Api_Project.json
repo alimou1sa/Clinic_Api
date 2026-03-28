@@ -15,17 +15,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AppointmentDTO"
+                "$ref": "#/components/schemas/clsAppointmentRequestDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/AppointmentDTO"
+                "$ref": "#/components/schemas/clsAppointmentRequestDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/AppointmentDTO"
+                "$ref": "#/components/schemas/clsAppointmentRequestDTO"
               }
             }
           }
@@ -513,17 +513,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AppointmentStatusDTO"
+                "$ref": "#/components/schemas/clsAppointmentStataRequestDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/AppointmentStatusDTO"
+                "$ref": "#/components/schemas/clsAppointmentStataRequestDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/AppointmentStatusDTO"
+                "$ref": "#/components/schemas/clsAppointmentStataRequestDTO"
               }
             }
           }
@@ -882,17 +882,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CountriesDTO"
+                "$ref": "#/components/schemas/clsCountriesRequestDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/CountriesDTO"
+                "$ref": "#/components/schemas/clsCountriesRequestDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/CountriesDTO"
+                "$ref": "#/components/schemas/clsCountriesRequestDTO"
               }
             }
           }
@@ -1251,17 +1251,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/FullDoctorDTO"
+                "$ref": "#/components/schemas/clsDoctorReuestDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/FullDoctorDTO"
+                "$ref": "#/components/schemas/clsDoctorReuestDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/FullDoctorDTO"
+                "$ref": "#/components/schemas/clsDoctorReuestDto"
               }
             }
           }
@@ -1622,17 +1622,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MedicalRecordDTO"
+                "$ref": "#/components/schemas/clsMedicalRecordRequestDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/MedicalRecordDTO"
+                "$ref": "#/components/schemas/clsMedicalRecordRequestDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/MedicalRecordDTO"
+                "$ref": "#/components/schemas/clsMedicalRecordRequestDTO"
               }
             }
           }
@@ -1991,17 +1991,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/FullPatientDto"
+                "$ref": "#/components/schemas/clsPatientsRequestDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/FullPatientDto"
+                "$ref": "#/components/schemas/clsPatientsRequestDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/FullPatientDto"
+                "$ref": "#/components/schemas/clsPatientsRequestDTO"
               }
             }
           }
@@ -2362,17 +2362,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PaymentDto"
+                "$ref": "#/components/schemas/clsPaymentsRequestDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/PaymentDto"
+                "$ref": "#/components/schemas/clsPaymentsRequestDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/PaymentDto"
+                "$ref": "#/components/schemas/clsPaymentsRequestDto"
               }
             }
           }
@@ -2672,17 +2672,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PeopleDTO"
+                "$ref": "#/components/schemas/clsPersonRequestDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/PeopleDTO"
+                "$ref": "#/components/schemas/clsPersonRequestDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/PeopleDTO"
+                "$ref": "#/components/schemas/clsPersonRequestDto"
               }
             }
           }
@@ -3244,17 +3244,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PrescriptionsDTO"
+                "$ref": "#/components/schemas/clsPrescriptionsRequestDTo"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/PrescriptionsDTO"
+                "$ref": "#/components/schemas/clsPrescriptionsRequestDTo"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/PrescriptionsDTO"
+                "$ref": "#/components/schemas/clsPrescriptionsRequestDTo"
               }
             }
           }
@@ -3613,17 +3613,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UserDto"
+                "$ref": "#/components/schemas/clsUsersRequestDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/UserDto"
+                "$ref": "#/components/schemas/clsUsersRequestDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/UserDto"
+                "$ref": "#/components/schemas/clsUsersRequestDto"
               }
             }
           }
@@ -4509,6 +4509,362 @@
             "nullable": true
           },
           "addrees": {
+            "type": "string",
+            "nullable": true
+          },
+          "userName": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "permissions": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsAppointmentRequestDTO": {
+        "type": "object",
+        "properties": {
+          "patientID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "statusID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "medicalRecordID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "paymentID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "doctorID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "appointmentDateAndTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsAppointmentStataRequestDTO": {
+        "type": "object",
+        "properties": {
+          "statusName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsCountriesRequestDTO": {
+        "type": "object",
+        "properties": {
+          "countryName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsDoctorReuestDto": {
+        "type": "object",
+        "properties": {
+          "nationalNo": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "secondName": {
+            "type": "string",
+            "nullable": true
+          },
+          "thirdName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "gendor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationalityCountryID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "imagePath": {
+            "type": "string",
+            "nullable": true
+          },
+          "specialization": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsMedicalRecordRequestDTO": {
+        "type": "object",
+        "properties": {
+          "visitDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "diagnosis": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsPatientsRequestDTO": {
+        "type": "object",
+        "properties": {
+          "nationalNo": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "secondName": {
+            "type": "string",
+            "nullable": true
+          },
+          "thirdName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "gendor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationalityCountryID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "imagePath": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsPaymentsRequestDto": {
+        "type": "object",
+        "properties": {
+          "paymentDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "nullable": true
+          },
+          "amountPaid": {
+            "type": "number",
+            "format": "double"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsPersonRequestDto": {
+        "type": "object",
+        "properties": {
+          "nationalNo": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "secondName": {
+            "type": "string",
+            "nullable": true
+          },
+          "thirdName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "gendor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationalityCountryID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "imagePath": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsPrescriptionsRequestDTo": {
+        "type": "object",
+        "properties": {
+          "medicalRecordID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "medicationName": {
+            "type": "string",
+            "nullable": true
+          },
+          "dosage": {
+            "type": "string",
+            "nullable": true
+          },
+          "frequency": {
+            "type": "string",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "specialInstructions": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "clsUsersRequestDto": {
+        "type": "object",
+        "properties": {
+          "nationalNo": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "secondName": {
+            "type": "string",
+            "nullable": true
+          },
+          "thirdName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "dateOfBirth": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "gendor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationalityCountryID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "imagePath": {
             "type": "string",
             "nullable": true
           },

@@ -98,7 +98,12 @@ namespace Clinic_BuisnessLayer
       
         bool _AddNewPerson()
         {
-            this.PersonID = clsPeopleData.AddNewPeople(PDTO);
+            if (PDTO == null || string.IsNullOrEmpty(PDTO.NationalNo) || string.IsNullOrEmpty(PDTO.FirstName)
+                || string.IsNullOrEmpty(PDTO.LastName) || string.IsNullOrEmpty(PDTO.Email)
+                || PDTO.NationalityCountryID <= 0)
+                return false;
+
+                this.PersonID = clsPeopleData.AddNewPeople(PDTO);
             return (this.PersonID != -1);
         }
 

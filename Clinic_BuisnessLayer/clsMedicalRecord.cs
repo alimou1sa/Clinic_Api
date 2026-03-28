@@ -47,9 +47,9 @@ namespace Clinic_BuisnessLayer
 
         private   bool _AddNewMedicalRecord()
         {
-            //call DataAccess Layer 
-
-            this.MedicalRecordID = clsMedicalRecordData.AddNewMedicalRecord(MRDTO);
+            if (MRDTO == null)
+                return false;
+                this.MedicalRecordID = clsMedicalRecordData.AddNewMedicalRecord(MRDTO);
 
             return (this.MedicalRecordID != -1);
         }

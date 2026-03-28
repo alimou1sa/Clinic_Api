@@ -57,6 +57,10 @@ namespace Clinic_BuisnessLayer
 
         private bool _AddNewCountries()
         {
+            if (CDTO == null || string.IsNullOrEmpty(CDTO.CountryName))
+            {
+                return false;
+            }
             this.CountryID =  clsCountriesDataAccess.AddNewCountries(CDTO);
 
             return (this.CountryID != -1);

@@ -1,4 +1,5 @@
-﻿using Clinic_DataAccessLayer;
+﻿using Clinic_Api_Project.Requests;
+using Clinic_DataAccessLayer;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,26 +28,24 @@ namespace Clinic_Api_Project.Controllers
         [HttpPost(Name = "AddMedicalRecord")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<MedicalRecordDTO> AddNewMedicalRecord(MedicalRecordDTO  NewMedicalRecordDTO)
+        public ActionResult<MedicalRecordDTO> AddNewMedicalRecord(clsMedicalRecordRequestDTO NewMedicalRecordDTO)
         {
-            //we validate the data here
-            if (NewMedicalRecordDTO == null)
-            {
-                return BadRequest("Invalid Medical Record data.");
-            }
 
-            Clinic_BuisnessLayer.clsMedicalRecord clsMedicalRecord = new Clinic_BuisnessLayer.clsMedicalRecord(new MedicalRecordDTO(NewMedicalRecordDTO.MedicalRecordID,
+
+            Clinic_BuisnessLayer.clsMedicalRecord clsMedicalRecord = new Clinic_BuisnessLayer.clsMedicalRecord(new MedicalRecordDTO(0,
                NewMedicalRecordDTO.visitDescription, NewMedicalRecordDTO.Diagnosis, NewMedicalRecordDTO.Notes));
             if (!clsMedicalRecord.Save())
             {
                 return BadRequest("Invalid  Medical Record  data.");
             }
 
-            NewMedicalRecordDTO.MedicalRecordID = clsMedicalRecord.MedicalRecordID;
+            MedicalRecordDTO medicalRecordDTO = new MedicalRecordDTO(clsMedicalRecord.MedicalRecordID,
+                NewMedicalRecordDTO.visitDescription, NewMedicalRecordDTO.Diagnosis, NewMedicalRecordDTO.Notes);
+
 
             //we return the DTO only not the full student object
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetMedicalRecordById", new { id = NewMedicalRecordDTO.MedicalRecordID }, NewMedicalRecordDTO);
+            return CreatedAtRoute("GetMedicalRecordById", new { id = medicalRecordDTO.MedicalRecordID }, medicalRecordDTO);
 
         }
      

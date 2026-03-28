@@ -81,6 +81,8 @@ namespace Clinic_BuisnessLayer
 
         private bool _AddNewUsers()
         {
+            if (UPDTO == null || string.IsNullOrEmpty(UPDTO.UserName) || string.IsNullOrEmpty(UPDTO.Password))
+                return false ;
             this.UserID = clsUsersData.AddNewUsers(UPDTO);
 
             return (this.UserID != -1);

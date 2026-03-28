@@ -22,3 +22,4 @@ C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_DataAccessLayer\obj\Debug\n
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_DataAccessLayer\obj\Debug\net8.0\refint\Clinic_DataAccessLayer.dll
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_DataAccessLayer\obj\Debug\net8.0\Clinic_DataAccessLayer.pdb
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_DataAccessLayer\obj\Debug\net8.0\ref\Clinic_DataAccessLayer.dll
+C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_DataAccessLayer\obj\Debug\net8.0\Clinic_DataAccessLayer.sourcelink.json

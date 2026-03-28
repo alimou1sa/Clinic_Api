@@ -169,3 +169,4 @@ C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_Api_Project\obj\Debug\net8.
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_Api_Project\obj\Debug\net8.0\Clinic_Api_Project.pdb
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_Api_Project\obj\Debug\net8.0\Clinic_Api_Project.genruntimeconfig.cache
 C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_Api_Project\obj\Debug\net8.0\ref\Clinic_Api_Project.dll
+C:\Users\TOPTECH\Desktop\source\C#\Clinic_Api\Clinic_Api_Project\obj\Debug\net8.0\Clinic_Api_Project.sourcelink.json
