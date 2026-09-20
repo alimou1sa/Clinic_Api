@@ -10,6 +10,6 @@ namespace Clinic_DataAccessLayer
     {
 
        
-        public static string ConnectionString = "Server=localhost;Database=Clinic_DB;User Id=sa;Password=sa123456;Encrypt=False;TrustServerCertificate=True;Connection Timeout=30;";
+        public static string ConnectionString = "Server=.;Database=Clinic_DB;User Id=sa;Password=sa123456;Encrypt=False;TrustServerCertificate=True;Connection Timeout=30;";
     }
 }

@@ -1,14 +1,19 @@
 ﻿using Clinic_Api_Project.Requests;
 using Clinic_DataAccessLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Clinic_Api_Project.Controllers
 {
+    [Authorize(Roles = "Admin")]
+    [Authorize]
     [Route("api/Patients")]
     [ApiController]
     public class PatientsApiControllers : ControllerBase
     {
+
+        [Authorize(Roles = "Admin")]
         [HttpGet("All", Name = "GetAllPatients")] // Marks this method to respond to HTTP GET requests.
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]

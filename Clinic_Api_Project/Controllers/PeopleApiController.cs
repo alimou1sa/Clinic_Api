@@ -1,10 +1,13 @@
 ﻿using Clinic_Api_Project.Requests;
 using Clinic_DataAccessLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Clinic_Api_Project.Controllers
 {
+    [Authorize(Roles = "Admin")]
+    [Authorize]
     [Route("api/People")]
     [ApiController]
     public class PeopleApiController : ControllerBase
@@ -36,8 +39,9 @@ namespace Clinic_Api_Project.Controllers
             //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
             return CreatedAtRoute("GetPersonById", new { id = peopleDTOResponse.PersonID }, peopleDTOResponse);
         }
-  
-        
+
+
+
         //here we use HttpDelete method
         [HttpDelete("{id}", Name = "DeletePerson")]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -59,6 +63,8 @@ namespace Clinic_Api_Project.Controllers
             else
                 return NotFound($"Person with ID {id} not found. no rows deleted!");
         }
+
+
 
 
         [HttpGet("FinfByID/{id}", Name = "GetPersonById")]
@@ -87,6 +93,7 @@ namespace Clinic_Api_Project.Controllers
             return Ok(PDTO);
 
         }
+
 
         //here we use http put method for update
         [HttpPut("{id}", Name = "UpdatePerson")]
@@ -134,12 +141,13 @@ namespace Clinic_Api_Project.Controllers
         }
 
 
-        [HttpGet("FindByNationalNo/{NationalNo}", Name = "GetPersonByNationalNo")]
 
+
+        [HttpGet("BY/{NationalNo}", Name = "GetPersonByNationalNo")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<PeopleDTO> GetPersonByNationalNo(string  NationalNo)
+           public ActionResult<PeopleDTO> GetPersonByNationalNo(string  NationalNo)
         {
 
             if (string .IsNullOrEmpty(NationalNo))
@@ -159,11 +167,12 @@ namespace Clinic_Api_Project.Controllers
             return Ok(PDTO);
 
         }
-        [HttpGet("IsExistByID/{ID}", Name = "IsPersonExistByID")]
 
+
+
+        [HttpGet("/{ID}", Name = "IsPersonExistByID")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-
         public ActionResult<PeopleDTO> IsPersonExistByID(int ID)
         {
 
@@ -177,11 +186,12 @@ namespace Clinic_Api_Project.Controllers
             return Ok(IsActive);
         }
 
-        [HttpGet("IsExistByNationalNo/{NationalNo}", Name = "IsPersonExistByNationalNo")]
 
+
+
+        [HttpGet("IsExistByNationalNo/{NationalNo}", Name = "IsPersonExistByNationalNo")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-
         public ActionResult<PeopleDTO> IsPersonExisByNAtionalNot(string  NationalNo)
         {
 

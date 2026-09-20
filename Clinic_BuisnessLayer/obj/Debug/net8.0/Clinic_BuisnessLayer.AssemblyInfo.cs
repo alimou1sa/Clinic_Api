@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Clinic_BuisnessLayer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6c0300573dad6d5f0768fcd6a7075ebeb10330d2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bb836af78556f74090f660eee7657cf98350655f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Clinic_BuisnessLayer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Clinic_BuisnessLayer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

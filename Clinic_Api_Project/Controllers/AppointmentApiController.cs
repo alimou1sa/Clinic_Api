@@ -1,170 +1,143 @@
 ﻿using Clinic_Api_Project.Requests;
 using Clinic_DataAccessLayer;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Clinic_Api_Project.Controllers
+[Authorize] 
+[Route("api/Appointments")]
+[ApiController]
+public class AppointmentsApiController : ControllerBase
 {
-    [Route("api/Appointments")]
-    [ApiController]
-    public class AppointmentsApiController : ControllerBase
+    private readonly IAuthorizationService _authorizationService;
+
+    public AppointmentsApiController(IAuthorizationService authorizationService)
     {
+        _authorizationService = authorizationService;
+    }
 
-        //for add new we use Http Post
+    private async Task<bool> CanAccessAppointment(int doctorId, int patientId)
+    {
+        var doctorAuth = await _authorizationService.AuthorizeAsync(User, doctorId, "DoctorOwnerOrAdmin");
+        if (doctorAuth.Succeeded) return true;
 
-        [HttpPost(Name = "AddAppointment")]
-        [ProducesResponseType(StatusCodes.Status201Created)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<AppointmentDTO> AddNewAppointment(clsAppointmentRequestDTO newAppointmentDTO)
-        {
-   
-
-            Clinic_BuisnessLayer.clsAppointment appointment = new Clinic_BuisnessLayer.clsAppointment(new AppointmentDTO(0,
-               newAppointmentDTO.PatientID, newAppointmentDTO.StatusID, newAppointmentDTO.MedicalRecordID, newAppointmentDTO.PaymentID,
-               newAppointmentDTO.DoctorID, newAppointmentDTO.AppointmentDateAndTime));
-            if(!appointment.Save())
-            {
-                return BadRequest("Invalid Appointment data.");
-            }
-
-            AppointmentDTO appointmentDTO = new AppointmentDTO(appointment.AppointmentID, newAppointmentDTO.PatientID, newAppointmentDTO.StatusID, newAppointmentDTO.MedicalRecordID, newAppointmentDTO.PaymentID,
-               newAppointmentDTO.DoctorID, newAppointmentDTO.AppointmentDateAndTime);
-
-            //we return the DTO only not the full student object
-            //we dont return Ok here,we return createdAtRoute: this will be status code 201 created.
-            return CreatedAtRoute("GetAppointmenttById", new { id = appointmentDTO.AppointmentID }, appointmentDTO);
-
-        }
+        var patientAuth = await _authorizationService.AuthorizeAsync(User, patientId, "PatientOwnerOrAdmin");
+        return patientAuth.Succeeded;
+    }
 
 
-        [HttpGet("All", Name = "GetAllAppointments")] // Marks this method to respond to HTTP GET requests.
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<IEnumerable<AppointmentDTO>> GetAllAppointment() 
-        {
+    [HttpPost(Name = "AddAppointment")]
+    [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<AppointmentDTO>> AddNewAppointment(clsAppointmentRequestDTO newAppointmentDTO)
+    {
+        if (!await CanAccessAppointment(newAppointmentDTO.DoctorID, newAppointmentDTO.PatientID))
+            return Forbid();
 
-            List<AppointmentDTO> AppointmenList = Clinic_BuisnessLayer.clsAppointment.GetAllAppointment();
-            if (AppointmenList.Count == 0)
-            {
-                return NotFound("No Appointmen Found!");
-            }
-            return Ok(AppointmenList);
+        var appointment = new Clinic_BuisnessLayer.clsAppointment(new AppointmentDTO(
+            0, newAppointmentDTO.PatientID, newAppointmentDTO.StatusID, newAppointmentDTO.MedicalRecordID,
+            newAppointmentDTO.PaymentID, newAppointmentDTO.DoctorID, newAppointmentDTO.AppointmentDateAndTime));
 
-        }
+        if (!appointment.Save())
+            return BadRequest("Invalid Appointment data.");
 
+        var appointmentDTO = new AppointmentDTO(appointment.AppointmentID, newAppointmentDTO.PatientID,
+            newAppointmentDTO.StatusID, newAppointmentDTO.MedicalRecordID, newAppointmentDTO.PaymentID,
+            newAppointmentDTO.DoctorID, newAppointmentDTO.AppointmentDateAndTime);
 
-        //here we use HttpDelete method
-        [HttpDelete("{id}", Name = "DeleteAppointment")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult DeleteAppointment(int id)
-        {
-            if (id < 1)
-            {
-                return BadRequest($"Not accepted ID {id}");
-            }
-
-            // var student = StudentDataSimulation.StudentsList.FirstOrDefault(s => s.Id == id);
-            // StudentDataSimulation.StudentsList.Remove(student);
-
-            if (Clinic_BuisnessLayer.clsAppointment.Delete(id))
-
-                return Ok($"Appointment with ID {id} has been deleted.");
-            else
-                return NotFound($"Appointment with ID {id} not found. no rows deleted!");
-        }
-        
-        
-        [HttpGet("{id}", Name = "GetAppointmentById")]
-
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<AppointmentDTO> GetAppointmentById(int id)
-        {
-
-            if (id < 1)
-            {
-                return BadRequest($"Not accepted ID {id}");
-            }
-
-            Clinic_BuisnessLayer.clsAppointment appointment = Clinic_BuisnessLayer.clsAppointment.Find(id);
-
-            if (appointment == null)
-            {
-                return NotFound($"Appointment with ID {id} not found.");
-            }
-
-            //here we get only the DTO object to send it back.
-            AppointmentDTO ADTO = appointment.ADTO;
+        return CreatedAtRoute("GetAppointmentById", new { id = appointmentDTO.AppointmentID }, appointmentDTO);
+    }
 
 
-            return Ok(ADTO);
-
-        }
-
-
-        //here we use http put method for update
-        [HttpPut("{id}", Name = "UpdateAppointment")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public ActionResult<AppointmentDTO> UpdateAppointment(int id, AppointmentDTO updatedAppointment)
-        {
-            if (updatedAppointment == null || id < 1 ||
-                updatedAppointment.PatientID <= 0 || updatedAppointment.DoctorID <= 0 || updatedAppointment.AppointmentID <= 0)
-            {
-                return BadRequest("Invalid Appointment data.========");
-            }
+    [Authorize(Roles = "Admin")]
+    [HttpGet(Name = "GetAllAppointments")]
+    public ActionResult<IEnumerable<AppointmentDTO>> GetAllAppointment()
+    {
+        var list = Clinic_BuisnessLayer.clsAppointment.GetAllAppointment();
+        if (list.Count == 0) return NotFound("No Appointmen Found!");
+        return Ok(list);
+    }
 
 
-            Clinic_BuisnessLayer.clsAppointment Appointment = Clinic_BuisnessLayer.clsAppointment.Find(id);
+    [HttpDelete("{id}", Name = "DeleteAppointment")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult> DeleteAppointment(int id)
+    {
+        if (id < 1) return BadRequest($"Not accepted ID {id}");
+
+        var appointment = Clinic_BuisnessLayer.clsAppointment.Find(id);
+        if (appointment == null) return NotFound($"Appointment with ID {id} not found.");
+
+        if (!await CanAccessAppointment(appointment.DoctorID, appointment.PatientID))
+            return Forbid();
+
+        return Clinic_BuisnessLayer.clsAppointment.Delete(id)
+            ? Ok($"Appointment with ID {id} has been deleted.")
+            : NotFound($"Appointment with ID {id} not found. no rows deleted!");
+    }
 
 
-            if (Appointment == null)
-            {
-                return NotFound($"Appointment with ID {id} not found.");
-            }
+    [HttpGet("{id}", Name = "GetAppointmentById")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<AppointmentDTO>> GetAppointmentById(int id)
+    {
+        if (id < 1) return BadRequest($"Not accepted ID {id}");
 
-            Appointment.DoctorID = updatedAppointment.DoctorID;
-            Appointment.PatientID = updatedAppointment.PatientID;
-            Appointment.PaymentID = updatedAppointment.PaymentID;
-            Appointment.MedicalRecordID = updatedAppointment.MedicalRecordID;
-            Appointment.AppointmentDateAndTime = updatedAppointment.AppointmentDateAndTime;
-            Appointment.StatusID = updatedAppointment.StatusID;
+        var appointment = Clinic_BuisnessLayer.clsAppointment.Find(id);
+        if (appointment == null) return NotFound($"Appointment with ID {id} not found.");
 
+        if (!await CanAccessAppointment(appointment.DoctorID, appointment.PatientID))
+            return Forbid();
 
-            if(!Appointment.Save())
-                return BadRequest("Invalid Appointment data.........................");
-            else
-
-            return Ok(Appointment.ADTO);
-
-        }
+        return Ok(appointment.ADTO);
+    }
 
 
-        [HttpGet("{PatientID},{DoctorID}", Name = "IsActiveAppointmentExiste")]
+    [HttpPut("{id}", Name = "UpdateAppointment")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<AppointmentDTO>> UpdateAppointment(int id, AppointmentDTO updatedAppointment)
+    {
+        if (updatedAppointment == null || id < 1 ||
+            updatedAppointment.PatientID <= 0 || updatedAppointment.DoctorID <= 0 || updatedAppointment.AppointmentID <= 0)
+            return BadRequest("Invalid Appointment data.");
 
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-
-        public ActionResult<AppointmentDTO> IsActiveAppointmentExiste(int PatientID, int DoctorID)
-        {
-
-            if (PatientID < 1|| DoctorID<1)
-            {
-                return BadRequest($"Not accepted PatientID {PatientID} OR DoctorID {DoctorID}");
-            }
-
-
-            bool IsActive = Clinic_BuisnessLayer.clsAppointment.IsActiveAppointmentExisteByPatientIDAndDoctorID(PatientID, DoctorID);
- 
-
-            return Ok(IsActive);
-
-        }
+        var appointment = Clinic_BuisnessLayer.clsAppointment.Find(id);
+        if (appointment == null) return NotFound($"Appointment with ID {id} not found.");
 
 
+        if (!await CanAccessAppointment(appointment.DoctorID, appointment.PatientID) ||
+            !await CanAccessAppointment(updatedAppointment.DoctorID, updatedAppointment.PatientID))
+            return Forbid();
+
+        appointment.DoctorID = updatedAppointment.DoctorID;
+        appointment.PatientID = updatedAppointment.PatientID;
+        appointment.PaymentID = updatedAppointment.PaymentID;
+        appointment.MedicalRecordID = updatedAppointment.MedicalRecordID;
+        appointment.AppointmentDateAndTime = updatedAppointment.AppointmentDateAndTime;
+        appointment.StatusID = updatedAppointment.StatusID;
+
+        return appointment.Save() ? Ok(appointment.ADTO) : BadRequest("Invalid Appointment data.");
+    }
+
+
+
+    [HttpGet("{PatientID},{DoctorID}", Name = "IsActiveAppointmentExiste")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<bool>> IsActiveAppointmentExiste(int PatientID, int DoctorID)
+    {
+        if (PatientID < 1 || DoctorID < 1)
+            return BadRequest($"Not accepted PatientID {PatientID} OR DoctorID {DoctorID}");
+
+        if (!await CanAccessAppointment(DoctorID, PatientID))
+            return Forbid();
+
+        return Ok(Clinic_BuisnessLayer.clsAppointment.IsActiveAppointmentExisteByPatientIDAndDoctorID(PatientID, DoctorID));
     }
 }

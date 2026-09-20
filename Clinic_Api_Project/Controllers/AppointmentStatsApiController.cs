@@ -1,20 +1,25 @@
 ﻿using Clinic_Api_Project.Requests;
 using Clinic_BuisnessLayer;
 using Clinic_DataAccessLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Clinic_Api_Project.Controllers
 {
+
+
+    [Authorize(Roles = "Admin")]
+    [Authorize]
     [Route("api/AppointmentsStats")]
     [ApiController]
     public class AppointmentStatsApiController : ControllerBase
     {
+
+  
         [HttpGet("All", Name = "GetAllAppointmentsStatus")] // Marks this method to respond to HTTP GET requests.
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-
-
         public ActionResult<IEnumerable<AppointmentStatusDTO>> GetAllAppointmentStatus()
         {
 
@@ -28,6 +33,7 @@ namespace Clinic_Api_Project.Controllers
 
         //for add new we use Http Post
 
+     
         [HttpPost(Name = "AddAppointmentStatus")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -47,6 +53,7 @@ namespace Clinic_Api_Project.Controllers
             return CreatedAtRoute("GetAppointmentStatsById", new { id = appointmentStatusDTO.StatusID }, appointmentStatusDTO);
 
         }
+
 
         //here we use http put method for update
         [HttpPut("{id}", Name = "UpdateAppointmentStatus")]

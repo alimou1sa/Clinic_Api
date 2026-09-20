@@ -1,15 +1,21 @@
 ﻿using Clinic_Api_Project.Requests;
 using Clinic_DataAccessLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using static Clinic_DataAccessLayer.clsDoctorData;
 
 namespace Clinic_Api_Project.Controllers
 {
+
+    [Authorize(Roles = "Admin")]
+    [Authorize]
     [Route("api/Doctor")]
     [ApiController]
     public class DoctorApiController : ControllerBase
     {
+
+
         [HttpGet("All", Name = "GetAllDoctors")] 
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -23,6 +29,7 @@ namespace Clinic_Api_Project.Controllers
             }
             return Ok(DoctorViewAll);
         }
+
 
 
         [HttpPost(Name = "AddDoctor")]
@@ -54,6 +61,7 @@ namespace Clinic_Api_Project.Controllers
             return CreatedAtRoute("GetDoctorById", new { id = fullDoctorDTO.DoctorID }, fullDoctorDTO);
 
         }
+
 
 
         //here we use http put method for update
@@ -103,7 +111,8 @@ namespace Clinic_Api_Project.Controllers
                 return Ok(clsDoctor.FDDTO);
 
         }
-        
+
+
         [HttpGet("FinfByID/{id}", Name = "GetDoctorById")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -128,6 +137,7 @@ namespace Clinic_Api_Project.Controllers
 
             return Ok(FDDTO);
         }
+
 
         [HttpDelete("{id}", Name = "DeleteDoctor")]
         [ProducesResponseType(StatusCodes.Status200OK)]

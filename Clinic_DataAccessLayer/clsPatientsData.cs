@@ -289,6 +289,53 @@ SELECT SCOPE_IDENTITY();";
         }
 
 
+        public static PatientDto GetPatientInfoByPersonID(int PersonID)
+        {
+            try
+            {
+
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    connection.Open();
+
+                    string query = @"select * from Patient  where PersonID=@PersonID ";
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue(@"PersonID", PersonID);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+
+                                PatientDto patientDto = new PatientDto
+                                (
+
+                                    reader.GetInt32(reader.GetOrdinal("PatientID")),
+                                    reader.GetInt32(reader.GetOrdinal("PersonID"))
+
+                                    );
+
+                                return patientDto;
+                            }
+                            else
+                            {
+                                return null;
+                            }
+
+
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+
+                clsErrorEventLog.LogError(ex.Message);
+                return null;
+            }
+
+        }
 
     }
 }

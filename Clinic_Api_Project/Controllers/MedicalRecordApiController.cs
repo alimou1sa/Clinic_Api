@@ -1,10 +1,13 @@
 ﻿using Clinic_Api_Project.Requests;
 using Clinic_DataAccessLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Clinic_Api_Project.Controllers
 {
+    [Authorize(Roles = "Admin")]
+    [Authorize]
     [Route("api/MedicalRecord")]
     [ApiController]
     public class MedicalRecordApiController : ControllerBase

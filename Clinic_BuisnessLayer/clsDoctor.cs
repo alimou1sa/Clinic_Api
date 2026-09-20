@@ -146,5 +146,24 @@ namespace Clinic_BuisnessLayer
             return clsPeople.DeletePerson(this.PersonID);
         }
 
+
+
+        public static clsDoctor FindByPersonID(int personID)
+        {
+            DoctorDTO DDTO = clsDoctorData.GetDoctorInfoByPersonID(personID); 
+
+            if (DDTO == null) return null;
+
+            clsPeople people = clsPeople.FindByID(DDTO.PersonID);
+            if (people == null) return null;
+
+            FullDoctorDTO dto = new FullDoctorDTO(DDTO.DoctorID, DDTO.Specialization, DDTO.PersonID, people.NationalNo
+                , people.FirstName, people.SecondName, people.ThirdName, people.LastName, people.DateOfBirth, people.Gendor, people.Address
+                , people.Phone, people.Email, people.NationalityCountryID, people._ImagePath);
+
+            return new clsDoctor(dto, enMode.Update);
+        }
+
+
     }
 }

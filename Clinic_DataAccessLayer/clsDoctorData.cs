@@ -298,6 +298,52 @@ reader.GetInt32(reader.GetOrdinal("PersonID"))
             }
         }
 
+        public static DoctorDTO GetDoctorInfoByPersonID(int PersonID)
+        {
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+                {
+                    connection.Open();
+
+                    string query = @"select * from Doctor  where PersonID=@PersonID ";
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue(@"PersonID", PersonID);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+
+                                DoctorDTO doctorDTO = new DoctorDTO(
+reader.GetInt32(reader.GetOrdinal("DoctorID")),
+reader.GetString(reader.GetOrdinal("Specialization")),
+reader.GetInt32(reader.GetOrdinal("PersonID"))
+        );
+
+                                return doctorDTO;
+
+                            }
+                            else
+                            {
+                                return null;
+                            }
+
+
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+
+                clsErrorEventLog.LogError(ex.Message);
+                return null;
+            }
+
+        }
 
 
     }

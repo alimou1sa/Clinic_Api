@@ -167,7 +167,7 @@ namespace Clinic_DataAccessLayer
                         if (medicalRecordDTO.visitDescription != "" && medicalRecordDTO.visitDescription != null)
                             command.Parameters.AddWithValue(@"visitDescription", medicalRecordDTO.visitDescription);
                         else
-                            command.Parameters.AddWithValue(@"visitDescription", System.DBNull.Value); ;
+                            command.Parameters.AddWithValue(@"visitDescription", System.DBNull.Value); 
                         if (medicalRecordDTO.Diagnosis != "" && medicalRecordDTO.Diagnosis != null)
                             command.Parameters.AddWithValue(@"Diagnosis", medicalRecordDTO.Diagnosis);
                         else

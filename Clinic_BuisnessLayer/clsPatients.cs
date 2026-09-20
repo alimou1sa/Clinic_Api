@@ -146,6 +146,20 @@ namespace Clinic_BuisnessLayer
                 return null;
         }
 
+        public static clsPatients FindByPersonID(int personID)
+        {
+            PatientDto PDTO = clsPatientsData.GetPatientInfoByPersonID(personID); 
 
+            if (PDTO == null) return null;
+
+            clsPeople people = clsPeople.FindByID(PDTO.PersonID);
+            if (people == null) return null;
+
+            FullPatientDto Fdto = new FullPatientDto(PDTO.PatientID, PDTO.PersonID, people.NationalNo
+                , people.FirstName, people.SecondName, people.ThirdName, people.LastName, people.DateOfBirth, people.Gendor, people.Address
+                , people.Phone, people.Email, people.NationalityCountryID, people._ImagePath);
+
+            return new clsPatients(Fdto, enMode.Update);
+        }
     }
 }

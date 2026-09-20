@@ -1,15 +1,21 @@
-﻿using Clinic_Api_Project.Requests;
+﻿using Azure.Core;
+using Clinic_Api_Project.Requests;
 using Clinic_DataAccessLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Clinic_Api_Project.Controllers
 {
+
+    [Authorize(Roles = "Admin")]
+    [Authorize]
     [Route("api/Users")]
     [ApiController]
     public class UsersApiController : ControllerBase
     {
+
         [HttpGet("All", Name = "GetAllUsers")] // Marks this method to respond to HTTP GET requests.
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -32,7 +38,7 @@ namespace Clinic_Api_Project.Controllers
         {
 
             Clinic_BuisnessLayer.clsUsers User = new Clinic_BuisnessLayer.clsUsers(new UserDto(0, userDto.UserName
-                , userDto.Password, userDto.Permissions, 0,
+                , userDto.Password, userDto.Permissions, 0,userDto.Role,null,DateTime.MinValue,DateTime.MinValue,
                userDto.NationalNo, userDto.FirstName, userDto.SecondName, userDto.ThirdName,
                userDto.LastName, userDto.DateOfBirth, userDto.Gendor, userDto.Address, userDto.Phone,
                userDto.Email, userDto.NationalityCountryID, userDto.ImagePath));
@@ -42,7 +48,7 @@ namespace Clinic_Api_Project.Controllers
                 return BadRequest("Invalid user data.");
             }
             UserDto userDto1 = new UserDto(User.UserID, userDto.UserName
-                , userDto.Password, userDto.Permissions, User.PersonID,
+                , User.PasswordHash, userDto.Permissions, User.PersonID,userDto.Role, null, DateTime.MinValue, DateTime.MinValue,
                userDto.NationalNo, userDto.FirstName, userDto.SecondName, userDto.ThirdName,
                userDto.LastName, userDto.DateOfBirth, userDto.Gendor, userDto.Address, userDto.Phone,
                userDto.Email, userDto.NationalityCountryID, userDto.ImagePath);
@@ -55,7 +61,7 @@ namespace Clinic_Api_Project.Controllers
         }
 
 
-        [HttpGet("FinfByID/{id}", Name = "GetUserById")]
+        [HttpGet("{id:int}", Name = "GetUserById")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -88,10 +94,10 @@ namespace Clinic_Api_Project.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<UserDto> UpdateUser(int id, UserDto userDto)
         {
-            if (userDto == null ||id<=0 || string.IsNullOrEmpty(userDto.NationalNo) || string.IsNullOrEmpty(userDto.FirstName)
+            if (userDto == null || id <= 0 || string.IsNullOrEmpty(userDto.NationalNo) || string.IsNullOrEmpty(userDto.FirstName)
                 || string.IsNullOrEmpty(userDto.LastName) || string.IsNullOrEmpty(userDto.Email)
-                || userDto.NationalityCountryID <= 0 || string.IsNullOrEmpty(userDto.UserName) || 
-                string.IsNullOrEmpty(userDto.Password))
+                || userDto.NationalityCountryID <= 0 || string.IsNullOrEmpty(userDto.UserName) || string.IsNullOrEmpty(userDto.Role) ||
+                string.IsNullOrEmpty(userDto.PasswordHash))
             {
                 return BadRequest("Invalid User data.");
             }
@@ -105,24 +111,34 @@ namespace Clinic_Api_Project.Controllers
                 return NotFound($"Users with ID {id} not found.");
             }
 
+         //   bool isValidPassword = BCrypt.Net.BCrypt.Verify(clsUsers.PasswordHash, userDto.PasswordHash);
+        //    if (!isValidPassword)
+         //       clsUsers.PasswordHash = BCrypt.Net.BCrypt.HashPassword(userDto.PasswordHash);
+
+
             clsUsers.UserID = userDto.UserID;
             clsUsers.UserName = userDto.UserName;
-            clsUsers.Password = userDto.Password;
+            clsUsers.PasswordHash = userDto.PasswordHash;
             clsUsers.Permissions = userDto.Permissions;
             clsUsers.PersonID = userDto.PersonID;
+            clsUsers.Role = userDto.Role;
+            clsUsers.RefreshTokenHash = userDto.RefreshTokenHash;
+            clsUsers.RefreshTokenExpiresAt=userDto.RefreshTokenExpiresAt;
+            clsUsers.RefreshTokenRevokedAt = userDto.RefreshTokenRevokedAt;
 
             clsUsers.NationalNo = userDto.NationalNo;
-            clsUsers.FirstName =  userDto.FirstName;
-            clsUsers.ThirdName =  userDto.ThirdName;
+            clsUsers.FirstName = userDto.FirstName;
+            clsUsers.ThirdName = userDto.ThirdName;
             clsUsers.SecondName = userDto.SecondName;
-            clsUsers.LastName =   userDto.LastName;
-            clsUsers.Address =    userDto.Address;
-            clsUsers.Phone =      userDto.Phone;
+            clsUsers.LastName = userDto.LastName;
+            clsUsers.Address = userDto.Address;
+            clsUsers.Phone = userDto.Phone;
             clsUsers._ImagePath = userDto.ImagePath;
             clsUsers.NationalityCountryID = userDto.NationalityCountryID;
             clsUsers.PersonID = userDto.PersonID;
             clsUsers.DateOfBirth = userDto.DateOfBirth;
             clsUsers.Gendor = userDto.Gendor;
+
 
 
             if (!clsUsers.Save())
@@ -158,7 +174,6 @@ namespace Clinic_Api_Project.Controllers
             else
                 return NotFound($"User with ID {id} not found. no rows deleted!");
         }
-
 
         [HttpGet("{UserName}", Name = "IsUserExistByID")]
 

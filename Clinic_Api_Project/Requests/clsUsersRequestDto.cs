@@ -2,7 +2,7 @@
 {
     public class clsUsersRequestDto:clsPersonRequestDto
     {
-        public clsUsersRequestDto( string UserName, string Password, int Permissions, string NationalNo,
+        public clsUsersRequestDto( string UserName, string Password, int Permissions,string Role, string NationalNo,
             string FirstName, string SecondName, string ThirdName,
             string LastName, DateTime DateOfBirth, byte Gendor, string Address, string Phone, string Email,
             int NationalityCountryID, string ImagePath) : base( NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth
@@ -12,6 +12,7 @@
             this.UserName = UserName;
             this.Password = Password;
             this.Permissions = Permissions;
+            this.Role = Role;
 
             this.FirstName = FirstName;
             this.SecondName = SecondName;
@@ -32,5 +33,7 @@
         public string Password { set; get; }
 
         public int Permissions { set; get; }
+
+        public string Role { set; get; }
     }
 }
